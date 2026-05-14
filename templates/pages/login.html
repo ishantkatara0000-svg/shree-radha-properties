@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block title %}Login | {{ site_name }}{% endblock %}
+{% block content %}
+<main class="auth-page">
+  <form class="glass-form auth-card reveal" method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <p class="eyebrow">Welcome back</p>
+    <h1>Login</h1>
+    <input type="email" name="email" placeholder="Email" autocomplete="email" required>
+    <input type="password" name="password" placeholder="Password" autocomplete="current-password" required>
+    <button class="btn gold" type="submit">Login</button>
+    <p>New here? <a href="{{ url_for('signup') }}">Create account</a></p>
+  </form>
+</main>
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% from "components/property_card.html" import property_card with context %}
+
+{% block title %}Properties in Jaipur | {{ site_name }}{% endblock %}
+{% block meta_description %}Browse premium Jaipur properties with advanced filters for location, type, BHK, area, facing, furnishing and ready-to-move status.{% endblock %}
+
+{% block content %}
+<main class="page">
+  <section class="page-hero section reveal">
+    <p class="eyebrow">Smart search</p>
+    <h1 class="page-title">Find a property that fits your next chapter.</h1>
+    <p>Search curated flats, villas, plots, hostels and commercial spaces across Jaipur.</p>
+  </section>
+
+  <section class="section search-shell reveal">
+    <form class="filter-bar" method="get">
+      <input name="q" value="{{ filters.q }}" placeholder="Property name, Jaipur location or type">
+      <input name="location" value="{{ filters.location }}" placeholder="Location">
+      <select name="type"><option value="">Property Type</option>{% for item in ['Flats','Villas','Plots / Land','Hostels','Commercial Buildings'] %}<option value="{{ item }}" {% if filters.type==item %}selected{% endif %}>{{ item }}</option>{% endfor %}</select>
+      <select name="bhk"><option value="">BHK / Rooms</option>{% for item in ['1 BHK','2 BHK','3 BHK','4 BHK','Office','Plot'] %}<option value="{{ item }}" {% if filters.bhk==item %}selected{% endif %}>{{ item }}</option>{% endfor %}</select>
+      <input name="facing" value="{{ filters.facing }}" placeholder="Facing">
+      <select name="furnishing"><option value="">Furnishing</option>{% for item in ['Fully Furnished','Semi Furnished','Unfurnished','NA'] %}<option value="{{ item }}" {% if filters.furnishing==item %}selected{% endif %}>{{ item }}</option>{% endfor %}</select>
+      <label class="check"><input type="checkbox" name="ready" value="1" {% if filters.ready=='1' %}checked{% endif %}> Ready-to-move</label>
+      <button class="btn gold" type="submit">Search</button>
+    </form>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <div><p class="eyebrow">{{ properties|length }} curated result{{ '' if properties|length == 1 else 's' }}</p><h2>Available Properties</h2></div>
+    </div>
+    <div class="property-grid">
+      {% for prop in properties %}
+        {{ property_card(prop) }}
+      {% else %}
+        <div class="empty-state reveal"><h2>No properties found</h2><p>Try another location, type or furnishing filter.</p></div>
+      {% endfor %}
+    </div>
+  </section>
+</main>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% from "components/property_card.html" import property_card with context %}
+
+{% block title %}Dashboard | {{ site_name }}{% endblock %}
+{% block content %}
+<main class="page">
+  <section class="page-hero section reveal">
+    <p class="eyebrow">Client dashboard</p>
+    <h1 class="page-title">Welcome, {{ g.user.name }}</h1>
+    <p>Shortlist premium Jaipur properties and contact Arun Kumar Sharma directly.</p>
+    <a class="btn gold" href="{{ url_for('properties') }}">Browse Properties</a>
+  </section>
+  <section class="section">
+    <div class="section-head"><div><p class="eyebrow">Recommended</p><h2>Featured for you</h2></div></div>
+    <div class="property-grid">{% for prop in favorites %}{{ property_card(prop) }}{% endfor %}</div>
+  </section>
+</main>
+{% endblock %}

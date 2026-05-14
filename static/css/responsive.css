@@ -1,0 +1,19 @@
+@media (max-width: 1080px) {
+  .emi-strip,
+  .ai-recommend,
+  .emi-inline {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .nav-links {
+    min-height: calc(100vh - 92px);
+    justify-content: center;
+  }
+
+  .mini-recommend-grid a,
+  .blog-grid article {
+    min-height: 138px;
+  }
+}

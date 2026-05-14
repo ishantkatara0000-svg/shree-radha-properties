@@ -1,0 +1,14 @@
+.admin-widget,
+.admin-sidebar,
+.table-wrap {
+  scroll-margin-top: 110px;
+}
+
+.admin-sidebar .btn {
+  width: 100%;
+}
+
+.upload-preview span {
+  color: var(--muted);
+  font-weight: 800;
+}

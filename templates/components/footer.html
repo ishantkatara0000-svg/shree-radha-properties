@@ -1,0 +1,30 @@
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <img src="{{ url_for('static', filename='images/logo.png') }}" alt="{{ site_name }} logo" class="footer-logo" loading="lazy">
+      <p>Premium plots, flats, villas, hostels and commercial buildings with transparent local guidance by Arun Kumar Sharma.</p>
+    </div>
+    <div>
+      <h3>Explore</h3>
+      <a href="{{ url_for('properties') }}">Properties</a>
+      <a href="{{ url_for('about') }}">About Founder</a>
+      <a href="{{ url_for('contact') }}">Inquiry</a>
+    </div>
+    <div>
+      <h3>Property Types</h3>
+      <a href="{{ url_for('properties', type='Flats') }}">Flats</a>
+      <a href="{{ url_for('properties', type='Villas') }}">Villas</a>
+      <a href="{{ url_for('properties', type='Plots / Land') }}">Plots / Land</a>
+    </div>
+    <div>
+      <h3>Contact</h3>
+      <a href="tel:{{ phone }}">{{ phone }}</a>
+      <a href="mailto:{{ email }}">{{ email }}</a>
+      <a href="https://www.google.com/maps/search/Kunda,+Amer,+Jaipur">Kunda, Amer, Jaipur</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© {{ current_year }} {{ site_name }}. All rights reserved.</span>
+    <span>Luxury real estate platform for Jaipur.</span>
+  </div>
+</footer>

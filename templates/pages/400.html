@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block title %}Request Error | {{ site_name }}{% endblock %}
+
+{% block content %}
+<main class="auth-page">
+  <section class="glass-form auth-card reveal error-card">
+    <p class="eyebrow">400</p>
+    <h1>Request could not be processed</h1>
+    <p>Please refresh the page and try again.</p>
+    <a class="btn gold" href="{{ url_for('index') }}">Back to Home</a>
+  </section>
+</main>
+{% endblock %}

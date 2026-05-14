@@ -1,0 +1,27 @@
+<header class="navbar" data-nav>
+  <a class="brand" href="{{ url_for('index') }}" aria-label="{{ site_name }} home">
+    <img src="{{ url_for('static', filename='images/logo.png') }}" alt="{{ site_name }} logo" class="logo" width="52" height="52">
+    <span class="brand-copy">
+      <b>{{ site_name }}</b>
+      <small>Jaipur Luxury Realty</small>
+    </span>
+  </a>
+  <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
+  <nav class="nav-links" aria-label="Main navigation">
+    <a href="{{ url_for('index') }}">Home</a>
+    <a href="{{ url_for('properties') }}">Properties</a>
+    <a href="{{ url_for('compare') }}">Compare</a>
+    <a href="{{ url_for('emi_calculator') }}">EMI</a>
+    <a href="{{ url_for('about') }}">About</a>
+    <a href="{{ url_for('contact') }}">Contact</a>
+    {% if g.user %}
+      <a href="{{ url_for('dashboard') }}">Hi, {{ g.user.name }}</a>
+      {% if session.get('is_admin') %}<a class="gold-link" href="{{ url_for('admin') }}">Admin</a>{% endif %}
+      <a href="{{ url_for('logout') }}">Logout</a>
+    {% else %}
+      <a href="{{ url_for('login') }}">Login</a>
+      <a class="nav-cta" href="{{ url_for('signup') }}">Register</a>
+    {% endif %}
+    <button class="theme-toggle" type="button" aria-label="Toggle dark or light theme">◐</button>
+  </nav>
+</header>

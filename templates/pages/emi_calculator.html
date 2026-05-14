@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block title %}EMI Calculator | {{ site_name }}{% endblock %}
+{% block meta_description %}Estimate your monthly home loan EMI for Jaipur property purchases.{% endblock %}
+
+{% block content %}
+<main class="page">
+  <section class="section split reveal">
+    <div>
+      <p class="eyebrow">Finance</p>
+      <h1 class="page-title">Plan your property purchase with clarity.</h1>
+      <p>Use this quick EMI calculator for an indicative monthly payment estimate before shortlisting homes.</p>
+    </div>
+    <form class="glass-form emi-calculator" data-emi-calculator>
+      <span class="panel-kicker">EMI Calculator</span>
+      <input name="amount" type="number" placeholder="Loan amount" value="5000000">
+      <input name="rate" type="number" step="0.1" placeholder="Annual interest rate (%)" value="8.5">
+      <input name="years" type="number" placeholder="Tenure in years" value="20">
+      <button class="btn gold" type="submit">Calculate EMI</button>
+      <output class="emi-result">Monthly EMI: ₹ 43,391</output>
+    </form>
+  </section>
+</main>
+{% endblock %}

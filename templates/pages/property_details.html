@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% from "components/property_card.html" import property_card with context %}
+
+{% block title %}{{ prop.title }} | {{ site_name }}{% endblock %}
+{% block meta_description %}Full details for {{ prop.title }} in {{ prop.location }} including price, amenities, nearby places and direct owner inquiry options.{% endblock %}
+
+{% block content %}
+<main class="page">
+  <section class="details-hero section reveal">
+    <div class="gallery premium-gallery">
+      {% for image in images %}
+        <img class="lightbox-img" src="{{ image }}" alt="{{ prop.title }} image {{ loop.index }}" loading="lazy" decoding="async">
+      {% endfor %}
+    </div>
+    <aside class="details-panel sticky-inquiry">
+      <span class="tag">{{ prop.type }}</span>
+      <h1>{{ prop.title }}</h1>
+      <p class="location">{{ prop.location }}</p>
+      <strong>₹ {{ prop.price }}</strong>
+      <div class="meta"><span>{{ prop.bhk }}</span><span>{{ prop.area }}</span><span>{{ prop.facing }}</span><span>{{ prop.furnishing }}</span></div>
+      <div class="inquiry-stack">
+        <a class="btn gold" href="tel:{{ phone }}">Contact Owner</a>
+        <a class="btn whatsapp" href="https://wa.me/91{{ phone }}?text={{ ('Hello, I am interested in ' ~ prop.title)|urlencode }}">WhatsApp Inquiry</a>
+        <a class="btn ghost" href="{{ url_for('contact') }}">Schedule Visit</a>
+      </div>
+      <form class="mini-visit-form" method="post" action="{{ url_for('schedule_visit') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <input type="hidden" name="property_id" value="{{ prop.id }}">
+        <input name="name" placeholder="Name" value="{{ g.user.name if g.user else '' }}" required>
+        <input name="phone" placeholder="Phone" value="{{ g.user.phone if g.user else '' }}" required>
+        <input name="preferred_date" type="date">
+        <textarea name="message" placeholder="Preferred time or note"></textarea>
+        <button class="btn gold" type="submit">Request Site Visit</button>
+      </form>
+    </aside>
+  </section>
+
+  <section class="section emi-strip reveal">
+    <div><p class="eyebrow">Finance</p><h2>Estimate your EMI before visiting.</h2></div>
+    <form class="emi-inline" data-emi-calculator>
+      <input name="amount" type="number" placeholder="Loan amount" value="5000000">
+      <input name="rate" type="number" step="0.1" placeholder="Rate %" value="8.5">
+      <input name="years" type="number" placeholder="Years" value="20">
+      <button class="btn gold" type="submit">Calculate</button>
+      <output class="emi-result">Monthly EMI: ₹ 43,391</output>
+    </form>
+  </section>
+
+  <section class="section spec-grid reveal" aria-label="Property specifications">
+    <article><span>Type</span><strong>{{ prop.type }}</strong></article>
+    <article><span>Configuration</span><strong>{{ prop.bhk }}</strong></article>
+    <article><span>Area</span><strong>{{ prop.area }}</strong></article>
+    <article><span>Facing</span><strong>{{ prop.facing }}</strong></article>
+    <article><span>Furnishing</span><strong>{{ prop.furnishing }}</strong></article>
+    <article><span>Status</span><strong>{{ 'Ready to move' if prop.ready_to_move else 'Under development' }}</strong></article>
+  </section>
+
+  <section class="section details-grid reveal">
+    <article><span class="panel-kicker">Overview</span><h2>Description</h2><p>{{ prop.description }}</p></article>
+    <article><span class="panel-kicker">Lifestyle</span><h2>Amenities</h2><div class="amenity-list">{% for item in prop.amenities.split(',') %}<span>{{ item.strip() }}</span>{% endfor %}</div></article>
+    <article><span class="panel-kicker">Location</span><h2>Nearby Places</h2><div class="amenity-list">{% for item in prop.nearby_places.split(',') %}<span>{{ item.strip() }}</span>{% endfor %}</div></article>
+    <article><span class="panel-kicker">Advisory</span><h2>Private Consultation</h2><p>Speak with Arun Kumar Sharma for site visit planning, documentation clarity and negotiation guidance.</p></article>
+  </section>
+
+  <section class="section reveal">
+    <div class="section-head"><div><p class="eyebrow">Map</p><h2>Location Preview</h2></div></div>
+    <iframe class="map" src="https://maps.google.com/maps?q={{ prop.location | urlencode }}&output=embed" loading="lazy" allowfullscreen title="{{ prop.title }} location map"></iframe>
+  </section>
+
+  <section class="section reveal">
+    <div class="section-head"><div><p class="eyebrow">Similar</p><h2>More {{ prop.type }}</h2></div><a href="{{ url_for('properties', type=prop.type) }}">View all</a></div>
+    <div class="property-grid">
+      {% for item in similar_properties %}
+        {{ property_card(item) }}
+      {% else %}
+        <div class="empty-state"><h2>No similar listings yet</h2><p>Explore all curated properties in Jaipur.</p></div>
+      {% endfor %}
+    </div>
+  </section>
+</main>
+{% endblock %}
+
+{% block overlays %}
+<div class="lightbox" aria-hidden="true"><button type="button" aria-label="Close preview">×</button><img alt="Property preview"></div>
+{% endblock %}

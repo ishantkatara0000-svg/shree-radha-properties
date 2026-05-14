@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block title %}Server Error | {{ site_name }}{% endblock %}
+{% block meta_description %}A temporary server error occurred on Shree Radha Kripa Properties.{% endblock %}
+
+{% block content %}
+<main class="auth-page">
+  <section class="glass-form auth-card reveal error-card">
+    <p class="eyebrow">500</p>
+    <h1>Something went wrong</h1>
+    <p>Our team has been notified. Please try again shortly.</p>
+    <a class="btn gold" href="{{ url_for('index') }}">Back to Home</a>
+    <a class="btn ghost" href="https://wa.me/91{{ phone }}?text={{ whatsapp_text|urlencode }}">Contact on WhatsApp</a>
+  </section>
+</main>
+{% endblock %}

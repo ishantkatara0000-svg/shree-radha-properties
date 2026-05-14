@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard | {{ site_name }}{% endblock %}
+{% block content %}
+<main class="admin-shell">
+  <aside class="admin-sidebar reveal">
+    <span class="panel-kicker">Admin</span>
+    <h1>Control Room</h1>
+    <a href="#properties-table">Properties</a>
+    <a href="#leads-table">Leads</a>
+    <a href="#users-table">Users</a>
+    <a href="#analytics-table">Analytics</a>
+    <a class="btn gold" href="{{ url_for('properties') }}">View Website</a>
+  </aside>
+
+  <section class="admin-main">
+    <section class="page-hero reveal">
+      <p class="eyebrow">Admin command center</p>
+      <h1 class="page-title">Manage listings, leads and analytics.</h1>
+      <p>A polished operational dashboard for inventory, inquiries, users and visitor insights.</p>
+    </section>
+
+    <section class="admin-summary reveal">
+      <article><strong>{{ properties|length }}</strong><span>Properties</span></article>
+      <article><strong>{{ leads|length }}</strong><span>Leads</span></article>
+      <article><strong>{{ users|length }}</strong><span>Users</span></article>
+      <article><strong>{{ analytics|length }}</strong><span>Visits Logged</span></article>
+    </section>
+
+    <section class="admin-widgets reveal">
+      <article class="admin-widget">
+        <div class="section-head compact"><div><p class="eyebrow">Lead trend</p><h2>Recent inquiries</h2></div></div>
+        <div class="lead-graph">
+          {% for row in lead_graph|reverse %}
+            <div class="bar-row"><span>{{ row.day[5:] }}</span><i style="--bar: {{ (row.total / lead_graph_max * 100)|round(0, 'floor') }}%"></i><b>{{ row.total }}</b></div>
+          {% else %}
+            <p>No lead activity yet.</p>
+          {% endfor %}
+        </div>
+      </article>
+      <article class="admin-widget">
+        <div class="section-head compact"><div><p class="eyebrow">Activity</p><h2>Recent updates</h2></div></div>
+        <div class="activity-list">
+          {% for item in recent_activities %}
+            <p><span>{{ item.type }}</span>{{ item.title }}<small>{{ item.created_at }}</small></p>
+          {% else %}
+            <p>No recent activity.</p>
+          {% endfor %}
+        </div>
+      </article>
+    </section>
+
+    <section class="admin-layout">
+      <form class="glass-form reveal" method="post" enctype="multipart/form-data">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <span class="panel-kicker">Inventory</span>
+        <h2>{{ 'Edit Property' if edit_property else 'Add Property' }}</h2>
+        <input type="hidden" name="action" value="{{ 'edit' if edit_property else 'add' }}">
+        <input type="hidden" name="property_id" value="{{ edit_property.id if edit_property else '' }}">
+        <div class="form-grid">
+          <input name="title" placeholder="Title" value="{{ edit_property.title if edit_property else '' }}" required>
+          <select name="type" required>{% for item in ['Flats','Villas','Plots / Land','Hostels','Commercial Buildings'] %}<option value="{{ item }}" {% if edit_property and edit_property.type==item %}selected{% endif %}>{{ item }}</option>{% endfor %}</select>
+          <input name="price" placeholder="Price" value="{{ edit_property.price if edit_property else '' }}" required>
+          <input name="location" placeholder="Location" value="{{ edit_property.location if edit_property else '' }}" required>
+          <input name="bhk" placeholder="BHK / Rooms" value="{{ edit_property.bhk if edit_property else '' }}">
+          <input name="area" placeholder="Area" value="{{ edit_property.area if edit_property else '' }}">
+          <input name="facing" placeholder="Facing" value="{{ edit_property.facing if edit_property else '' }}">
+          <input name="furnishing" placeholder="Furnishing" value="{{ edit_property.furnishing if edit_property else '' }}">
+          <input name="image_url" placeholder="Image URL" value="{{ edit_property.image if edit_property else '' }}">
+          <input class="image-input" type="file" name="image_file" accept="image/png,image/jpeg,image/webp,image/gif">
+          <input type="file" name="image_files" accept="image/png,image/jpeg,image/webp,image/gif" multiple>
+        </div>
+        <div class="upload-preview" data-upload-preview>
+          <span>Image preview</span>
+          {% if edit_property and edit_property.image %}<img src="{{ edit_property.image }}" alt="{{ edit_property.title }} preview">{% endif %}
+        </div>
+        <textarea name="description" placeholder="Description">{{ edit_property.description if edit_property else '' }}</textarea>
+        <textarea name="amenities" placeholder="Amenities">{{ edit_property.amenities if edit_property else '' }}</textarea>
+        <textarea name="nearby_places" placeholder="Nearby places">{{ edit_property.nearby_places if edit_property else '' }}</textarea>
+        <input name="maps_url" placeholder="Google maps URL" value="{{ edit_property.maps_url if edit_property else 'https://www.google.com/maps/search/Kunda,+Amer,+Jaipur' }}">
+        <div class="admin-checks">
+          <label class="check"><input type="checkbox" name="ready_to_move" {% if not edit_property or edit_property.ready_to_move %}checked{% endif %}> Ready-to-move</label>
+          <label class="check"><input type="checkbox" name="featured" {% if edit_property and edit_property.featured %}checked{% endif %}> Featured</label>
+        </div>
+        <button class="btn gold" type="submit">Save Property</button>
+      </form>
+    </section>
+
+    <section id="properties-table" class="table-wrap reveal"><h2>Properties</h2><table><tr><th>Title</th><th>Type</th><th>Price</th><th>Actions</th></tr>{% for prop in properties %}<tr><td>{{ prop.title }}</td><td>{{ prop.type }}</td><td>{{ prop.price }}</td><td><a href="{{ url_for('admin', edit=prop.id) }}">Edit</a><form method="post" class="inline-form"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="action" value="delete"><input type="hidden" name="property_id" value="{{ prop.id }}"><button type="submit">Delete</button></form></td></tr>{% endfor %}</table></section>
+    <section id="leads-table" class="table-wrap reveal"><h2>Leads</h2><table><tr><th>Name</th><th>Phone</th><th>Requirement</th><th>Message</th></tr>{% for lead in leads %}<tr><td>{{ lead.name }}</td><td>{{ lead.phone }}</td><td>{{ lead.requirement }}</td><td>{{ lead.message }}</td></tr>{% endfor %}</table></section>
+    <section id="visits-table" class="table-wrap reveal"><h2>Site Visits</h2><table><tr><th>Name</th><th>Phone</th><th>Date</th><th>Message</th></tr>{% for visit in visits %}<tr><td>{{ visit.name }}</td><td>{{ visit.phone }}</td><td>{{ visit.preferred_date }}</td><td>{{ visit.message }}</td></tr>{% endfor %}</table></section>
+    <section id="users-table" class="table-wrap reveal"><h2>Users</h2><table><tr><th>Name</th><th>Phone</th><th>Email</th><th>Admin</th></tr>{% for user in users %}<tr><td>{{ user.name }}</td><td>{{ user.phone }}</td><td>{{ user.email }}</td><td>{{ user.is_admin }}</td></tr>{% endfor %}</table></section>
+    <section id="analytics-table" class="table-wrap reveal"><h2>Analytics</h2><table><tr><th>IP</th><th>Device</th><th>Browser</th><th>Source</th><th>Clicked</th><th>Date</th></tr>{% for row in analytics %}<tr><td>{{ row.ip }}</td><td>{{ row.device }}</td><td>{{ row.browser }}</td><td>{{ row.source }}</td><td>{{ row.property_clicked }}</td><td>{{ row.datetime }}</td></tr>{% endfor %}</table></section>
+  </section>
+</main>
+{% endblock %}

@@ -1,0 +1,28 @@
+{% macro property_card(prop) %}
+<article class="property-card reveal">
+  <div class="card-media">
+    <img src="{{ prop.image }}" alt="{{ prop.title }}" loading="lazy" decoding="async">
+    <div class="card-gradient" aria-hidden="true"></div>
+    <form class="favorite-form" method="post" action="{{ url_for('toggle_favorite', property_id=prop.id) }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button class="fav" type="submit" aria-label="Add {{ prop.title }} to favorites">♡</button>
+    </form>
+    {% if prop.featured %}<span class="featured-badge">Featured</span>{% endif %}
+  </div>
+  <div class="card-body">
+    <div class="card-topline">
+      <span class="tag">{{ prop.type }}</span>
+      <strong>₹ {{ prop.price }}</strong>
+    </div>
+    <h3>{{ prop.title }}</h3>
+    <p class="location">{{ prop.location }}</p>
+    <p>{{ prop.description[:125] }}{% if prop.description|length > 125 %}...{% endif %}</p>
+    <div class="meta"><span>{{ prop.bhk }}</span><span>{{ prop.area }}</span><span>{{ prop.facing }}</span></div>
+    <div class="card-actions">
+      <button class="share-btn" type="button">Share</button>
+      <a class="compare-link" href="{{ url_for('compare', property=prop.id) }}">Compare</a>
+      <a class="btn small" href="{{ url_for('property_details', property_id=prop.id) }}">More Details</a>
+    </div>
+  </div>
+</article>
+{% endmacro %}

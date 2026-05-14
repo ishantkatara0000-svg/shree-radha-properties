@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block title %}Page Not Found | {{ site_name }}{% endblock %}
+{% block meta_description %}The requested page could not be found on Shree Radha Kripa Properties.{% endblock %}
+
+{% block content %}
+<main class="auth-page">
+  <section class="glass-form auth-card reveal error-card">
+    <p class="eyebrow">404</p>
+    <h1>Page not found</h1>
+    <p>The property or page you are looking for may have moved.</p>
+    <a class="btn gold" href="{{ url_for('index') }}">Back to Home</a>
+    <a class="btn ghost" href="{{ url_for('properties') }}">Explore Properties</a>
+  </section>
+</main>
+{% endblock %}

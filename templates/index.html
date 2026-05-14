@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+{% from "components/property_card.html" import property_card with context %}
+
+{% block title %}{{ site_name }} | Luxury Real Estate in Jaipur{% endblock %}
+{% block meta_description %}Find premium flats, villas, plots, hostels and commercial buildings in Jaipur with Arun Kumar Sharma at Shree Radha Kripa Properties.{% endblock %}
+
+{% block content %}
+<main>
+  <section class="hero">
+    <div class="hero-media" aria-hidden="true"></div>
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="hero-content reveal">
+      <p class="eyebrow">Founder: Arun Kumar Sharma</p>
+      <h1>Shree Radha Kripa Properties</h1>
+      <p>Find your dream property easily with a trusted Jaipur advisor for plots, villas, flats and commercial investments.</p>
+      <div class="hero-actions">
+        <a class="btn gold" href="{{ url_for('properties') }}">Explore Properties</a>
+        <a class="btn ghost" href="{{ url_for('contact') }}">Book Consultation</a>
+        <a class="btn whatsapp" href="https://wa.me/91{{ phone }}?text={{ whatsapp_text|urlencode }}">WhatsApp</a>
+      </div>
+    </div>
+    <aside class="hero-search reveal" aria-label="Quick property search">
+      <span class="panel-kicker">Curated Jaipur listings</span>
+      <h2>Search premium homes</h2>
+      <form action="{{ url_for('properties') }}" method="get">
+        <input name="q" placeholder="Location, property name or type">
+        <select name="type">
+          <option value="">Any property type</option>
+          <option>Flats</option><option>Villas</option><option>Plots / Land</option><option>Hostels</option><option>Commercial Buildings</option>
+        </select>
+        <button class="btn gold" type="submit">Search Now</button>
+      </form>
+    </aside>
+  </section>
+
+  <section class="stats reveal" aria-label="Business statistics">
+    <article><strong data-count="12">0</strong><span>Years Experience</span></article>
+    <article><strong data-count="850">0</strong><span>Happy Clients</span></article>
+    <article><strong data-count="1200">0</strong><span>Verified Deals</span></article>
+    <article><strong data-count="5">0</strong><span>Property Segments</span></article>
+  </section>
+
+  <section class="section split reveal">
+    <div>
+        <p class="eyebrow">Founder</p>
+
+        <h2>Arun Kumar Sharma</h2>
+
+        <p>
+            Trusted real estate expert in Jaipur specializing in
+            premium villas, flats, plots, and commercial properties.
+            Delivering transparent deals and verified investments.
+        </p>
+
+        <div class="badges">
+            <span>Luxury Properties</span>
+            <span>Verified Deals</span>
+            <span>Jaipur Expert</span>
+        </div>
+    </div>
+
+    <img class="portrait"
+    src="{{ url_for('static', filename='images/founder.png') }}"
+    alt="Arun Kumar Sharma"
+    loading="lazy">
+</section>
+
+  <section class="section reveal">
+    <div class="section-head">
+      <div><p class="eyebrow">Premium picks</p><h2>Featured Properties</h2></div>
+      <a href="{{ url_for('properties') }}">View all listings</a>
+    </div>
+    <div class="slider">
+      {% for prop in featured %}{{ property_card(prop) }}{% endfor %}
+    </div>
+  </section>
+
+  <section class="section reveal">
+    <div class="section-head"><div><p class="eyebrow">Portfolio</p><h2>Explore by property type</h2></div></div>
+    <div class="category-grid">
+      {% for item in ['Flats','Villas','Plots / Land','Hostels','Commercial Buildings'] %}
+        <a href="{{ url_for('properties', type=item) }}"><span>{{ item }}</span><small>View curated options</small></a>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="section editorial reveal">
+    <div>
+      <p class="eyebrow">Private advisory</p>
+      <h2>For serious buyers, sellers and investors.</h2>
+    </div>
+    <p>Get shortlist support, site visit coordination, price guidance and document clarity before you make a decision.</p>
+    <a class="btn gold" href="{{ url_for('contact') }}">Send Requirement</a>
+  </section>
+
+  <section class="section reveal">
+    <div class="section-head"><div><p class="eyebrow">Client voices</p><h2>Trusted by Jaipur families</h2></div></div>
+    <div class="testimonial-grid">
+      <article><p>"Clear advice, verified options, and smooth registry support. Highly recommended."</p><strong>Rohit S.</strong><span>Villa buyer</span></article>
+      <article><p>"We found a villa near Amer within budget. The process was transparent."</p><strong>Neha M.</strong><span>End user</span></article>
+      <article><p>"Professional service for commercial property investment in Jaipur."</p><strong>Amit K.</strong><span>Investor</span></article>
+    </div>
+  </section>
+</main>
+{% endblock %}

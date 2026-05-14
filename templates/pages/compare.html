@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}Compare Properties | {{ site_name }}{% endblock %}
+{% block meta_description %}Compare premium Jaipur properties by price, location, configuration, area, facing and furnishing.{% endblock %}
+
+{% block content %}
+<main class="page">
+  <section class="page-hero section reveal">
+    <p class="eyebrow">Compare</p>
+    <h1 class="page-title">Compare premium properties side by side.</h1>
+    <p>Select listings from the property cards later, or review today's featured comparison set.</p>
+  </section>
+  <section class="section compare-table reveal">
+    {% set rows = selected if selected else fallback %}
+    <table>
+      <tr><th>Property</th>{% for prop in rows %}<td><strong>{{ prop.title }}</strong><br><span>{{ prop.location }}</span></td>{% endfor %}</tr>
+      <tr><th>Price</th>{% for prop in rows %}<td>₹ {{ prop.price }}</td>{% endfor %}</tr>
+      <tr><th>Type</th>{% for prop in rows %}<td>{{ prop.type }}</td>{% endfor %}</tr>
+      <tr><th>BHK / Rooms</th>{% for prop in rows %}<td>{{ prop.bhk }}</td>{% endfor %}</tr>
+      <tr><th>Area</th>{% for prop in rows %}<td>{{ prop.area }}</td>{% endfor %}</tr>
+      <tr><th>Facing</th>{% for prop in rows %}<td>{{ prop.facing }}</td>{% endfor %}</tr>
+      <tr><th>Furnishing</th>{% for prop in rows %}<td>{{ prop.furnishing }}</td>{% endfor %}</tr>
+    </table>
+  </section>
+</main>
+{% endblock %}

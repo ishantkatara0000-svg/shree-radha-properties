@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}About Arun Kumar Sharma | {{ site_name }}{% endblock %}
+{% block meta_description %}Meet Arun Kumar Sharma, a trusted Jaipur real estate expert specializing in plots, flats, villas and commercial properties.{% endblock %}
+
+{% block content %}
+<main class="page">
+  <section class="section split reveal">
+    <div>
+        <p class="eyebrow">Founder</p>
+
+        <h2>Arun Kumar Sharma</h2>
+
+        <p>
+            Trusted real estate expert in Jaipur specializing in
+            premium villas, flats, plots, and commercial properties.
+            Delivering transparent deals and verified investments.
+        </p>
+
+        <div class="badges">
+            <span>Luxury Properties</span>
+            <span>Verified Deals</span>
+            <span>Jaipur Expert</span>
+        </div>
+    </div>
+
+    <img class="portrait"
+    src="{{ url_for('static', filename='images/founder.png') }}"
+    alt="Arun Kumar Sharma"
+    loading="lazy">
+</section>
+  <section class="stats reveal">
+    <article><strong data-count="12">0</strong><span>Years Experience</span></article>
+    <article><strong data-count="850">0</strong><span>Happy Clients</span></article>
+    <article><strong data-count="1200">0</strong><span>Property Deals</span></article>
+    <article><strong data-count="5">0</strong><span>Specialized Segments</span></article>
+  </section>
+  <section class="section process-grid reveal">
+    <article><span>01</span><h3>Requirement Mapping</h3><p>Budget, location, possession and future-use clarity before shortlisting.</p></article>
+    <article><span>02</span><h3>Curated Visits</h3><p>Only relevant properties with verified details and practical guidance.</p></article>
+    <article><span>03</span><h3>Deal Support</h3><p>Negotiation, documents and local coordination through the closing stage.</p></article>
+  </section>
+</main>
+{% endblock %}

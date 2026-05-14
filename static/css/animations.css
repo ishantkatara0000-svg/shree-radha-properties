@@ -1,0 +1,23 @@
+.property-card,
+.btn,
+.category-grid a,
+.contact-list a {
+  will-change: transform;
+}
+
+.hero-content.visible h1 {
+  animation: luxuryReveal 0.9s ease both;
+}
+
+@keyframes luxuryReveal {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+    filter: blur(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}

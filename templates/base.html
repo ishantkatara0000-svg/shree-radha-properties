@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0b0b">
+  <meta name="description" content="{% block meta_description %}Premium real estate listings in Jaipur by Shree Radha Kripa Properties. Explore flats, villas, plots, hostels and commercial spaces with trusted guidance.{% endblock %}">
+  <meta name="keywords" content="Jaipur real estate, Shree Radha Kripa Properties, flats in Jaipur, villas in Jaipur, plots in Jaipur, Amer property">
+  <meta property="og:title" content="{% block og_title %}{{ site_name }}{% endblock %}">
+  <meta property="og:description" content="Luxury real estate platform for Jaipur buyers, sellers and investors.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{ request.url }}">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1600607688969-a5bfcd646154?auto=format&fit=crop&w=1200&q=80">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{% block twitter_title %}{{ site_name }}{% endblock %}">
+  <meta name="twitter:description" content="Premium Jaipur real estate listings and advisory by Arun Kumar Sharma.">
+  <title>{% block title %}{{ site_name }} | Premium Jaipur Real Estate{% endblock %}</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0b0b'/%3E%3Ctext x='32' y='39' text-anchor='middle' font-family='Georgia,serif' font-size='22' font-weight='700' fill='%23d4af37'%3ESRK%3C/text%3E%3C/svg%3E">
+  <link rel="canonical" href="{{ request.url }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="preload" as="image" href="https://images.unsplash.com/photo-1600607688969-a5bfcd646154?auto=format&fit=crop&w=1900&q=82">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/components.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/animations.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/responsive.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/pages/home.css') }}">
+</head>
+<body>
+  {% include "components/navbar.html" %}
+  {% include "components/flash_messages.html" %}
+
+  {% block content %}{% endblock %}
+
+  {% include "components/footer.html" %}
+
+  <div class="floating-social" aria-label="Social links">
+    <a href="#" aria-label="Facebook">f</a>
+    <a href="#" aria-label="Instagram">ig</a>
+    <a href="#" aria-label="X Twitter">x</a>
+    <a href="https://wa.me/91{{ phone }}?text={{ whatsapp_text|urlencode }}" aria-label="WhatsApp">wa</a>
+  </div>
+  <a class="floating-wa" href="https://wa.me/91{{ phone }}?text={{ whatsapp_text|urlencode }}">WhatsApp</a>
+  <button class="scroll-top" type="button" aria-label="Scroll to top">↑</button>
+  {% block overlays %}{% endblock %}
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/animations.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/slider.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/calculator.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

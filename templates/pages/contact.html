@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}Contact | {{ site_name }}{% endblock %}
+{% block meta_description %}Contact Shree Radha Kripa Properties for property buying, selling and visit inquiries in Jaipur. Call, email, WhatsApp or visit Kunda, Amer, Jaipur.{% endblock %}
+
+{% block content %}
+<main class="page">
+  <section class="section split reveal">
+    <div>
+      <p class="eyebrow">Contact</p>
+      <h1 class="page-title">Tell us what you want to buy, sell or visit.</h1>
+      <p>Share your requirement and our team will help you shortlist reliable property options in Jaipur.</p>
+      <div class="contact-list">
+        <a href="tel:{{ phone }}">Call: {{ phone }}</a>
+        <a href="mailto:{{ email }}">Email: {{ email }}</a>
+        <a href="https://www.google.com/maps/search/Kunda,+Amer,+Jaipur">Kunda, Amer, Jaipur</a>
+        <a href="https://wa.me/91{{ phone }}?text={{ whatsapp_text|urlencode }}">WhatsApp Inquiry</a>
+      </div>
+    </div>
+    <form class="glass-form" method="post">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <span class="panel-kicker">Lead inquiry</span>
+      <h2>Send Requirement</h2>
+      <input name="name" placeholder="Name" required>
+      <input name="phone" placeholder="Phone" required>
+      <select name="requirement" required><option>Buy</option><option>Sell</option><option>Visit</option></select>
+      <textarea name="message" placeholder="Message"></textarea>
+      <button class="btn gold" type="submit">Submit Inquiry</button>
+    </form>
+  </section>
+</main>
+{% endblock %}

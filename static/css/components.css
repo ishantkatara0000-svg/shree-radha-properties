@@ -1,0 +1,94 @@
+.favorite-form {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 4;
+}
+
+.favorite-form .fav {
+  position: static;
+}
+
+.compare-link {
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 8px 13px;
+  color: var(--gold-2);
+  font-weight: 850;
+}
+
+.mini-visit-form,
+.emi-inline {
+  display: grid;
+  gap: 10px;
+}
+
+.mini-visit-form textarea {
+  min-height: 86px;
+}
+
+.emi-strip,
+.ai-recommend {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(300px, 1.15fr);
+  gap: 24px;
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: clamp(22px, 4vw, 34px);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.045));
+  box-shadow: var(--shadow);
+}
+
+.emi-inline {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.emi-result {
+  display: grid;
+  place-items: center;
+  min-height: 48px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--gold-2);
+  font-weight: 900;
+}
+
+.compare-table {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px;
+  background: rgba(255, 255, 255, 0.055);
+}
+
+.mini-recommend-grid {
+  display: grid;
+  gap: 12px;
+}
+
+.mini-recommend-grid a {
+  display: grid;
+  gap: 5px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 16px;
+  background: rgba(0, 0, 0, 0.15);
+}
+
+.mini-recommend-grid span,
+.blog-grid span {
+  color: var(--gold-2);
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.mini-recommend-grid small {
+  color: var(--muted);
+}
